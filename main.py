@@ -58,7 +58,7 @@ ND=[0];CP=[0];TT={};HS=[0]*1024;BM=[None]
 def qs(sd,al,be,pl,nc,tp):
  ND[0]+=1
  if ND[0]>CP[0]:raise TO
- if nc>=40:return 0
+ if nc>=40:return MT//8*(2*sd-1)
  c=gc(sd)
  if not c:
   q=gq(sd)
@@ -83,7 +83,7 @@ def sr(sd,dp,al,be,pl,nc,tp):
  if dp<=0:return qs(sd,al,be,pl,nc,tp)
  ND[0]+=1
  if ND[0]>CP[0]:raise TO
- if nc>=40:return 0
+ if nc>=40:return MT//8*(2*sd-1)
  ky=(bytes(B),sd,nc if nc>15 else 0)
  en=TT.get(ky);tt=None
  if en:
@@ -110,7 +110,7 @@ def sr(sd,dp,al,be,pl,nc,tp):
  if pl==0:BM[0]=bm
  return bs
 def rt(sd,nc,tp):
- TT.clear();ND[0]=0;CP[0]=8100+(24-NP)*810
+ TT.clear();ND[0]=0;CP[0]=8600+(24-NP)*860
  bs=None
  for d in range(1,48):
   BM[0]=None
